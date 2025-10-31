@@ -1,0 +1,84 @@
+Ubuntu
+
+Step 1. Confirm GPU detection
+
+- sh: lspci | grep -i nvidia
+
++ If no output: GPU is not detected
++ If GPU appears: move to step 2
+
+The results should look like:
+
+01:00.0 VGA compatible controller: NVIDIA Corporation TU117GLM [Quadro T400 Mobile] (rev a1) 
+01:00.1 Audio device: NVIDIA Corporation Device 10fa (rev a1)
+
+Step 2. Check driver kernel module
+
+- sh: lsmod | grep nvidia
+
+If no output, the kernel module is not loaded
+
+Then confirm the installed driver package
+
+- sh: dpkg -l | grep nvidia-driver
+
+Step 3. Install recommended driver
+
+- sh: sudo ubuntu-drivers devices
+
+The result should be:
+
+'driver   : nvidia-driver-580 - distro non-free recommended'
+
+Then install the recommended one
+
+- sh: sudo apt update
+- sh: sudo apt install -y nvidia-driver-580
+- sh: sudo reboot
+
+After reboot: 
+
+- sh: nvidia-smi
+
+
+Step 4. Install CUDA toolkits
+
+- sh: sudo apt update
+
+
+Then install virtual environment for python (if no venv exist)
+- sh: sudo apt install -y python3 python3‐venv python3‐pip
+- sh: python3 -m venv ocr_venv
+
+Now access the venv and install needed packages
+- sh: source ~/ocr_venv/bin/activate
+- sh: pip install --upgrade pip setuptools
+
+
+Add CUDA repo and keyring
+# Download the keyring package
+- sh: wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+- sh: sudo dpkg -i cuda-keyring_1.1-1_all.deb
+
+- sh: sudo apt update
+- sh: sudo apt install -y cuda-toolkit-13-0
+OR: sudo apt install -y nvidia-cuda-toolkit
+- sh: sudo reboot
+ 
+Step 5. Make CUDA toolkit available
+- sh: export PATH=/usr/local/cuda-13.0/bin${PATH:+:${PATH}}
+- sh: export LD_LIBRARY_PATH=/usr/local/cuda-13.0/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+
+then reload
+- sh: source ~/.bashrc
+
+Step 6. Install Python GPU packages
+- sh: pip install torch torchvision --extra-index-url https://download.pytorch.org/whl/cu130
+
+Check if it work:
+- sh: python3
+>>> import torch
+>>> print(torch.cuda.is_available())
+should print out 'True'
+>>> print(torch.cuda.get_device_name(0))
+should print out 'NVIDIA GeForce RTX 4070'

@@ -1,0 +1,6 @@
+easyocr
+Pillow
+numpy
+docling
+ultralytics
+opencv-python

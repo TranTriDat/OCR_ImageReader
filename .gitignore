@@ -1,0 +1,7 @@
+CHUAKY/
+DAKY/
+ocr/
+raw_images/
+*.jpg
+*.pdf
+new_ocr.py
