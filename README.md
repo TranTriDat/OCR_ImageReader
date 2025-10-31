@@ -11,4 +11,4 @@ Follow the instruction in Ubuntu_config.txt first then go back to this file
 
 To run the code:
 
-- python3 main.py --raw_images [raw images folder]
+- python3 main.py --raw_image [raw images folder]
