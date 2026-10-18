@@ -6,7 +6,7 @@ Follow the instruction in Ubuntu_config.txt first then go back to this file
 - Use this command on your cmd/shell to install needed packages: pip install -r requirements.txt 
 
 # 2. OCR running
-- input should be a folder contents images, for example: raw_images/CC_00xxxx.jpg ,etc.
+- input should be a folder contains images, for example: raw_images/CC_00xxxx.jpg ,etc.
 - output will be 2 folders (CHUAKY, DAKY).
 
 To run the code:
